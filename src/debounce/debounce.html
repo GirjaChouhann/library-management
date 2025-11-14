@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="search">
+    <script>
+        function searchQuery(value){
+            console.log(value);
+            
+        }
+
+        const debounce=(func,delay)=>{
+            let timeout;
+            return function(...args){
+                clearTimeout(timeout)
+                timeout=setTimeout(()=>{
+                    func.apply(this,args)
+                },delay)
+            }
+
+        }
+
+        const debounceSearch=debounce(searchQuery,2000)
+
+        
+        document.getElementById('search').addEventListener('keyup',(e)=>{
+            debounceSearch(e.target.value)
+        })
+
+        function resizeWindow(){
+            console.log(window.innerWidth,innerHeight);
+            
+        }
+
+        const debounceResize=debounce(resizeWindow,2000)
+
+        window.addEventListener('resize',()=>{debounceResize()})
+
+        
+    </script>
+</body>
+</html>
